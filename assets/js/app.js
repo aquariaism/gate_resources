@@ -132,5 +132,22 @@
   $('fab').onclick = addSubject;
   $('rd').onclick = () => GT.modal({ title: 'Restore defaults', msg: 'Replace all your edits with the original list? Ticks on original items are kept.', ok: 'Restore', danger: true, onSubmit: () => destroy('Defaults restored', () => { st.M = st.defaults(); }) });
 
+  /* ---------- Install as app (PWA) ---------- */
+  let deferred = null;
+  const standalone = () => window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const insBtn = $('ins');
+  if (!standalone()) insBtn.hidden = false;
+  window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferred = e; });
+  window.addEventListener('appinstalled', () => { deferred = null; insBtn.hidden = true; GT.toast('App installed'); });
+  insBtn.onclick = async () => {
+    if (deferred) { deferred.prompt(); try { await deferred.userChoice; } catch (e) {} deferred = null; return; }
+    GT.modal({ title: 'Install this app', ok: 'Got it',
+      msg: isIOS ? 'Tap the Share button in Safari, then choose "Add to Home Screen".'
+                 : 'Open your browser menu (⋮) and tap "Install app" or "Add to Home screen".',
+      onSubmit: () => {} });
+  };
+  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => {});
+
   GT.render();
 })(window.GT = window.GT || {});

@@ -34,10 +34,10 @@ h1 { margin: 0; font: 800 clamp(22px, 5.4vw, 30px)/1.15 var(--font-display); let
 .search input:focus { outline: 2px solid var(--ac); outline-offset: 0; border-color: transparent; }
 .search .btn-icon { position: absolute; right: 3px; top: 3px; width: 40px; height: 40px; }
 
-.chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 2px 16px; -webkit-overflow-scrolling: touch; }
-.chips::-webkit-scrollbar { display: none; }
-.chips .sp { flex: 1; min-width: 4px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 2px 0; }
 .chip { flex: none; }
+.chips #ed { margin-left: auto; }
+.chips [hidden] { display: none; }
 
 /* Edit bar: only visible in edit mode */
 .editbar {

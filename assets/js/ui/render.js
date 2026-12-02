@@ -54,7 +54,8 @@
         <button class="btn-icon" data-close aria-label="Close">${ico('x')}</button>
       </div>`;
 
-    sb.innerHTML = s.g.map((g, gi) => {
+    const hasLinks = s.g.some((g) => g.its.some((i) => i.u));
+    sb.innerHTML = (hasLinks ? `<p class="lkhint"><span class="lki">${ico('link')}</span>Items in blue with a link icon are links. Tap one to open it.</p>` : '') + s.g.map((g, gi) => {
       const key = s.id + ':' + gi, closed = st.closed.has(key);
       const done = g.its.filter((i) => st.S[i.id]).length;
       return `<section class="sec${closed ? ' closed' : ''}">
@@ -63,7 +64,7 @@
           <span class="sec-act edit-only-flex"><button class="pill" data-a="ai" data-s="${si}" data-g="${gi}">${ico('plus')}Item</button><button class="btn-icon" data-a="eg" data-s="${si}" data-g="${gi}" aria-label="Rename section">${ico('edit')}</button><button class="btn-icon danger" data-a="dg" data-s="${si}" data-g="${gi}" aria-label="Delete section">${ico('trash')}</button></span>
         </h4>
         <div class="items">${g.its.map((it, ii) => `<label class="${st.S[it.id] ? 'd' : ''}"><input type="checkbox" data-id="${it.id}"${st.S[it.id] ? ' checked' : ''}>
-          <span class="tx">${it.u ? `<a href="${esc(it.u)}" target="_blank" rel="noopener">${esc(it.l)}</a>` : `<span>${esc(it.l)}</span>`}${it.c ? `<span class="ch">${esc(it.c)}</span>` : ''}</span>
+          <span class="tx">${it.u ? `<a class="lk" href="${esc(it.u)}" target="_blank" rel="noopener">${esc(it.l)}<span class="lki" aria-hidden="true">${ico('link')}</span><span class="sr">(opens link)</span></a>` : `<span>${esc(it.l)}</span>`}${it.c ? `<span class="ch">${esc(it.c)}</span>` : ''}</span>
           <span class="acts edit-only-flex"><button class="btn-icon" data-a="ei" data-s="${si}" data-g="${gi}" data-i="${ii}" aria-label="Edit item">${ico('edit')}</button><button class="btn-icon danger" data-a="di" data-s="${si}" data-g="${gi}" data-i="${ii}" aria-label="Delete item">${ico('trash')}</button></span></label>`).join('')}</div>
       </section>`;
     }).join('') + `<div class="add-sec"><button class="btn btn-soft btn-block btn-lg" data-a="ag" data-s="${si}">${ico('plus')} Add section</button></div>`;
