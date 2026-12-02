@@ -1,0 +1,64 @@
+/* Subject detail sheet: centred dialog on desktop, bottom sheet on phones. */
+#sh { position: fixed; inset: 0; z-index: 15; display: flex; align-items: center; justify-content: center; padding: 20px; background: var(--scrim); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); animation: fade .18s ease; }
+.sheet {
+  display: flex; flex-direction: column; overflow: hidden;
+  width: min(640px, 100%); max-height: min(88vh, 820px);
+  background: var(--card); border-radius: var(--r-xl); box-shadow: var(--sh-lg);
+  animation: pop .22s cubic-bezier(.3, .8, .3, 1);
+  transition: transform .25s cubic-bezier(.3, .8, .3, 1);
+}
+.grab { display: none; width: 40px; height: 5px; margin: 8px auto 0; border-radius: 5px; background: var(--cb); flex: none; }
+.shh { display: flex; align-items: center; gap: 14px; padding: 16px 12px 14px 18px; border-bottom: 1px solid var(--ln); touch-action: none; }
+.shn { flex: 1; min-width: 0; }
+.shn h2 { margin: 0 0 8px; font: 800 19px/1.25 var(--font-display); letter-spacing: -.02em; }
+.shn .cs { margin: 0; }
+.shn small { font: 600 12px var(--font-body); color: var(--mut); font-variant-numeric: tabular-nums; }
+.hact { display: flex; align-items: center; gap: 2px; flex: none; }
+
+.sb { overflow-y: auto; padding: 6px 12px calc(24px + env(safe-area-inset-bottom)); overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+.sec { margin-top: 14px; }
+.sec h4 { flex-wrap: wrap; display: flex; align-items: center; gap: 8px; margin: 0; padding: 4px 4px 4px 6px; font: 700 13px var(--font-display); letter-spacing: .01em; color: var(--mut); }
+.sec-toggle { flex: 1 1 160px; min-width: 0; display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 6px; background: none; border: 0; border-radius: 10px; color: inherit; font: inherit; text-align: left; }
+.sec-toggle:hover { background: var(--hv); }
+.sec-toggle .i { font-size: 17px; color: var(--ac); }
+.sec-toggle .t { flex: 1; min-width: 0; }
+.sec-toggle .n { font-weight: 600; font-variant-numeric: tabular-nums; }
+.sec-toggle .car { transition: transform .2s; color: var(--mut); }
+.sec.closed .car { transform: rotate(-90deg); }
+.sec.closed .items { display: none; }
+.sec-act { margin-left: auto; display: flex; align-items: center; gap: 2px; }
+
+.items { margin-top: 2px; }
+.items label { display: flex; gap: 14px; align-items: flex-start; min-height: 48px; padding: 12px 8px; border-radius: 12px; cursor: pointer; transition: background .12s; }
+.items label:hover { background: var(--hv); }
+.tx { flex: 1; min-width: 0; line-height: 1.4; }
+.items a { color: var(--tx); text-decoration: none; word-break: break-word; font-weight: 500; }
+.items a:hover { color: var(--ac); text-decoration: underline; text-underline-offset: 3px; }
+.ch { display: block; margin-top: 2px; font-size: 12.5px; color: var(--mut); }
+.items .tx > span:first-child { font-weight: 500; }
+.items .btn-icon { width: 36px; height: 36px; margin: -6px 0; font-size: 16px; }
+.items .acts { display: flex; gap: 0; flex: none; }
+
+.d .tx, .d .tx *, .d a { color: var(--mut); text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--mut) 50%, transparent); }
+body.hide .d { display: none; }
+
+.add-sec { margin-top: 18px; display: none; }
+body.edit .add-sec, #sh.editing .add-sec { display: block; }
+
+/* Checkbox */
+input[type=checkbox] {
+  appearance: none; -webkit-appearance: none; flex: none;
+  width: 22px; height: 22px; margin: 1px 0 0; display: grid; place-content: center;
+  background: var(--card); border: 2px solid var(--cb); border-radius: 7px; cursor: pointer;
+  transition: background .15s, border-color .15s, transform .15s;
+}
+input[type=checkbox]:hover { border-color: var(--ac); }
+input[type=checkbox]:active { transform: scale(.88); }
+input[type=checkbox]:checked { background: var(--ac); border-color: var(--ac); }
+input[type=checkbox]:checked::after { content: ""; width: 6px; height: 11px; border: solid var(--ac-tx); border-width: 0 2.4px 2.4px 0; transform: rotate(45deg) translate(-1px, -1px); }
+
+@keyframes fade { from { opacity: 0; } }
+@keyframes pop { from { opacity: 0; transform: translateY(12px) scale(.98); } }
+@keyframes slideup { from { transform: translateY(100%); } }
+
+.rn { font: 700 13px/1 var(--font-head, inherit); }

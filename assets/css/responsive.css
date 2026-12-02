@@ -1,0 +1,25 @@
+/* Phone and small-screen adjustments. Keep last so it overrides component styles. */
+@media (max-width: 620px) {
+  #app { grid-template-columns: 1fr; gap: 10px; }
+  .editbar .btns-row { flex-direction: column; }
+  .editbar .btn { max-width: none; }
+  body.edit #fab { display: inline-flex; }
+  .btn-icon { width: 44px; height: 44px; }
+  .chips { margin: 0 -16px; }
+}
+
+@media (max-width: 560px) {
+  #sh { align-items: flex-end; padding: 0; }
+  .sheet { width: 100%; max-height: 92dvh; border-radius: 26px 26px 0 0; animation: slideup .3s cubic-bezier(.3, .8, .3, 1); }
+  .grab { display: block; }
+  #md { align-items: flex-end; padding: 0; }
+  #mf { width: 100%; border-radius: 26px 26px 0 0; border-width: 1px 0 0; padding: 22px 18px calc(22px + env(safe-area-inset-bottom)); animation: slideup .25s cubic-bezier(.3, .8, .3, 1); }
+  .btns .btn { flex: 1; }
+  .btns .grow { flex: 1 1 100%; margin: 0 0 4px; order: -1; }
+  #toast { bottom: calc(86px + env(safe-area-inset-bottom)); }
+}
+
+@media (min-width: 900px) {
+  .w { padding-top: 40px; }
+  #app { gap: 14px; }
+}

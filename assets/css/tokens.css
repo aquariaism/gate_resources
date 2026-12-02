@@ -1,0 +1,50 @@
+/* Design tokens: colours, fonts, radii, shadows. Light is default; dark via [data-theme="dark"]. */
+:root {
+  --font-display: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --bg: #f5f6fb;
+  --card: #ffffff;
+  --tx: #1b2030;
+  --mut: #667089;
+  --ac: #4f5bd5;
+  --ac-tx: #ffffff;
+  --ac2: #eceefc;
+  --ln: #e6e9f3;
+  --hv: #f3f4fb;
+  --cb: #b9bfd2;
+  --ok: #1c9a67;
+  --ok-bg: #e2f6ee;
+  --danger: #d23f58;
+  --danger-bg: #fdecef;
+  --sh: 0 1px 2px rgba(27, 32, 48, .05), 0 8px 20px -10px rgba(27, 32, 48, .14);
+  --sh-lg: 0 24px 60px -20px rgba(0, 0, 0, .4);
+  --scrim: rgba(20, 24, 36, .48);
+
+  --ics: 80%; --icl: 94%; --icf: 52%; --icfl: 42%; /* subject icon tile colours */
+
+  --r-sm: 10px; --r-md: 14px; --r-lg: 20px; --r-xl: 26px;
+  --tap: 44px; /* minimum touch target */
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --bg: #11131b;
+  --card: #1a1d29;
+  --tx: #e9ebf4;
+  --mut: #9aa2b9;
+  --ac: #8f98f4;
+  --ac-tx: #12142a;
+  --ac2: #262a47;
+  --ln: #282c3d;
+  --hv: #222637;
+  --cb: #474d65;
+  --ok: #52d19b;
+  --ok-bg: #16352a;
+  --danger: #ff7d92;
+  --danger-bg: #3a1d25;
+  --sh: none;
+  --scrim: rgba(0, 0, 0, .6);
+  --ics: 30%; --icl: 21%; --icf: 70%; --icfl: 76%;
+  color-scheme: dark;
+}

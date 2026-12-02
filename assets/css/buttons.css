@@ -1,0 +1,48 @@
+/* Buttons: one base style, with size and colour variants. */
+button { font: inherit; color: inherit; cursor: pointer; -webkit-appearance: none; appearance: none; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 40px; padding: 0 16px;
+  font: 600 14px/1 var(--font-body);
+  background: var(--card); color: var(--tx);
+  border: 1px solid var(--ln); border-radius: 12px;
+  white-space: nowrap;
+  transition: background .15s, border-color .15s, transform .1s, box-shadow .15s;
+}
+.btn:hover { background: var(--hv); }
+.btn:active { transform: scale(.97); }
+.btn .i { font-size: 17px; }
+
+.btn-primary { background: var(--ac); color: var(--ac-tx); border-color: var(--ac); box-shadow: 0 6px 16px -8px var(--ac); }
+.btn-primary:hover { background: var(--ac); filter: brightness(1.08); }
+.btn-soft { background: var(--ac2); color: var(--ac); border-color: transparent; }
+.btn-soft:hover { background: var(--ac2); filter: brightness(.97); }
+.btn-danger { background: var(--danger-bg); color: var(--danger); border-color: transparent; }
+.btn-danger:hover { background: var(--danger-bg); filter: brightness(.97); }
+.btn-lg { min-height: 48px; padding: 0 22px; font-size: 15px; border-radius: 14px; }
+.btn-block { width: 100%; }
+.btn[aria-pressed="true"], .btn.on { background: var(--ac2); color: var(--ac); border-color: transparent; }
+
+/* Square icon-only button */
+.btn-icon {
+  display: inline-grid; place-items: center; flex: none;
+  width: 40px; height: 40px; padding: 0; font-size: 18px;
+  background: transparent; color: var(--mut);
+  border: 1px solid transparent; border-radius: 12px;
+  transition: background .15s, color .15s, transform .1s;
+}
+.btn-icon:hover { background: var(--hv); color: var(--tx); }
+.btn-icon:active { transform: scale(.92); }
+.btn-icon.danger:hover { background: var(--danger-bg); color: var(--danger); }
+.btn-icon.bordered { border-color: var(--ln); background: var(--card); }
+
+/* Small pill, used for inline "+ item" style actions */
+.pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 32px; padding: 0 12px;
+  font: 600 13px/1 var(--font-body);
+  background: var(--ac2); color: var(--ac);
+  border: 0; border-radius: 999px;
+}
+.pill .i { font-size: 15px; }

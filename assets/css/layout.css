@@ -1,0 +1,83 @@
+/* Page layout: header, sticky progress, toolbar, edit bar, grid, FAB, toast. */
+.w { max-width: 860px; margin: 0 auto; padding: calc(24px + env(safe-area-inset-top)) 16px calc(96px + env(safe-area-inset-bottom)); }
+
+.ttl { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+h1 { margin: 0; font: 800 clamp(22px, 5.4vw, 30px)/1.15 var(--font-display); letter-spacing: -.03em; }
+.ttl-main { display: flex; align-items: center; gap: 4px; min-width: 0; }
+.ttl-main h1 { overflow-wrap: anywhere; }
+.sub[hidden] { display: none; }
+.sub { margin: 6px 0 18px; max-width: 48ch; color: var(--mut); font-size: 14px; }
+
+/* Sticky overall progress */
+.top {
+  position: sticky; top: 0; z-index: 5;
+  margin: 0 -16px 14px; padding: 10px 16px 12px;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+}
+.bar { height: 7px; background: var(--ac2); border-radius: 8px; overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--ac), color-mix(in srgb, var(--ac) 60%, #7dd3fc)); border-radius: 8px; transition: width .45s cubic-bezier(.3, .8, .3, 1); }
+.stat { display: flex; justify-content: space-between; align-items: baseline; margin-top: 8px; font-size: 13px; color: var(--mut); }
+.stat b { font: 700 15px var(--font-display); color: var(--tx); }
+.stat .pct { font: 800 15px var(--font-display); color: var(--ac); font-variant-numeric: tabular-nums; }
+
+/* Search + filters + actions */
+.tools { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+.search { position: relative; }
+.search .i { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); font-size: 18px; color: var(--mut); pointer-events: none; }
+.search input {
+  width: 100%; min-height: 46px; padding: 0 42px 0 42px;
+  font: 500 15px var(--font-body); color: var(--tx);
+  background: var(--card); border: 1px solid var(--ln); border-radius: 14px;
+}
+.search input::placeholder { color: var(--mut); }
+.search input:focus { outline: 2px solid var(--ac); outline-offset: 0; border-color: transparent; }
+.search .btn-icon { position: absolute; right: 3px; top: 3px; width: 40px; height: 40px; }
+
+.chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 2px 16px; -webkit-overflow-scrolling: touch; }
+.chips::-webkit-scrollbar { display: none; }
+.chips .sp { flex: 1; min-width: 4px; }
+.chip { flex: none; }
+
+/* Edit bar: only visible in edit mode */
+.editbar {
+  display: none; flex-wrap: wrap; align-items: center; gap: 10px 12px;
+  margin-bottom: 14px; padding: 14px;
+  background: var(--ac2); border-radius: var(--r-lg);
+  animation: rise .22s ease;
+}
+body.edit .editbar { display: flex; }
+.editbar p { flex: 1 1 220px; margin: 0; color: var(--ac); font-size: 13px; font-weight: 500; }
+.editbar .btns-row { display: flex; gap: 10px; flex: 1 1 320px; justify-content: flex-end; }
+.editbar .btn { flex: 1 1 0; max-width: 220px; }
+
+/* Subject grid */
+#app { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.empty { grid-column: 1 / -1; text-align: center; padding: 48px 16px; color: var(--mut); }
+.empty .i { font-size: 34px; color: var(--cb); margin-bottom: 8px; }
+.empty p { margin: 0 0 14px; }
+
+/* Floating add button (phones, edit mode) */
+#fab {
+  display: none; position: fixed; z-index: 8;
+  right: calc(16px + env(safe-area-inset-right)); bottom: calc(18px + env(safe-area-inset-bottom));
+  min-height: 52px; padding: 0 20px; border-radius: 999px;
+  box-shadow: 0 14px 28px -10px var(--ac);
+}
+
+/* Toast */
+#toast {
+  position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom)); z-index: 40;
+  transform: translate(-50%, 20px); opacity: 0; pointer-events: none;
+  display: flex; align-items: center; gap: 14px;
+  max-width: min(92vw, 440px); padding: 12px 14px 12px 18px;
+  background: var(--tx); color: var(--bg);
+  border-radius: 14px; font-size: 14px; font-weight: 500;
+  box-shadow: 0 16px 36px -12px rgba(0, 0, 0, .5);
+  transition: transform .25s cubic-bezier(.3, .8, .3, 1), opacity .25s;
+}
+#toast.show { transform: translate(-50%, 0); opacity: 1; pointer-events: auto; }
+#toast button { background: none; border: 0; padding: 6px 8px; color: var(--ac); font: 700 14px var(--font-body); border-radius: 8px; }
+:root:not([data-theme="dark"]) #toast button { color: #aab2ff; }
+
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } }

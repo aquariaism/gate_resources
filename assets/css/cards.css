@@ -1,0 +1,42 @@
+/* Subject cards in the grid. */
+.card {
+  position: relative; display: flex; align-items: center;
+  min-height: 84px;
+  background: var(--card); border: 1px solid var(--ln); border-radius: var(--r-lg);
+  box-shadow: var(--sh);
+  transition: border-color .15s, transform .18s, box-shadow .18s;
+}
+.card:hover { border-color: color-mix(in srgb, var(--ac) 55%, var(--ln)); transform: translateY(-2px); }
+.card.enter { animation: rise .4s cubic-bezier(.3, .8, .3, 1) both; animation-delay: calc(var(--i, 0) * 28ms); }
+.card.done { border-color: color-mix(in srgb, var(--ok) 45%, var(--ln)); }
+
+/* Main tappable area */
+.card-main {
+  flex: 1; min-width: 0; display: flex; align-items: center; gap: 14px;
+  padding: 14px 6px 14px 14px; min-height: 84px;
+  background: none; border: 0; text-align: left; border-radius: var(--r-lg);
+}
+.ic {
+  width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; flex: none; font-size: 22px;
+  background: hsl(var(--h) var(--ics) var(--icl)); color: hsl(var(--h) var(--icf) var(--icfl));
+}
+.cm { flex: 1; min-width: 0; }
+.cn {
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  font: 700 15px/1.3 var(--font-display); letter-spacing: -.01em;
+}
+.cs { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+.cs .bar { flex: 1; height: 6px; }
+.cs small { font: 600 12px var(--font-body); color: var(--mut); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.card.done .bar i { background: var(--ok); }
+.card.done .cs small { color: var(--ok); }
+
+/* Actions: edit is ALWAYS visible on every subject; delete only in edit mode */
+.card-act { display: flex; align-items: center; padding-right: 8px; flex: none; }
+.chev { font-size: 18px; color: var(--mut); padding: 0 6px; }
+.edit-only, .edit-only-flex { display: none !important; }
+body.edit .edit-only { display: inline-grid !important; }
+body.edit .edit-only-flex { display: flex !important; }
+/* Per-subject edit mode: only affects the open subject sheet, not the page-level Edit button */
+#sh.editing .edit-only { display: inline-grid !important; }
+#sh.editing .edit-only-flex { display: flex !important; }
