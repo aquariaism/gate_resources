@@ -5,7 +5,12 @@
   .editbar .btn { max-width: none; }
   body.edit #fab { display: inline-flex; }
   .btn-icon { width: 44px; height: 44px; }
-  .chip { min-height: 40px; padding: 0 14px; }
+  .chip { min-height: 40px; padding: 0 10px; justify-content: center; }
+  /* Row 1: three filters side by side. Row 2: Install + Edit side by side (Edit full width if Install is hidden). */
+  .chips { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+  .chips [data-f] { grid-column: span 2; }
+  .chips #ins, .chips #ed { grid-column: span 3; margin-left: 0; }
+  .chips #ins[hidden] + #ed { grid-column: 1 / -1; }
   .card-main { gap: 12px; padding: 12px 4px 12px 12px; }
   .cn { -webkit-line-clamp: 3; font-size: 15px; }
   .card-act { padding-right: 4px; }
