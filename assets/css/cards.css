@@ -33,7 +33,7 @@
 
 /* Actions: edit is ALWAYS visible on every subject; delete only in edit mode */
 .card-act { display: flex; align-items: center; padding-right: 8px; flex: none; }
-.chev { font-size: 18px; color: var(--mut); padding: 0 6px; }
+.chev { color: var(--mut); }
 .edit-only, .edit-only-flex { display: none !important; }
 body.edit .edit-only { display: inline-grid !important; }
 body.edit .edit-only-flex { display: flex !important; }

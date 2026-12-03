@@ -72,3 +72,7 @@ input[type=checkbox]:checked::after { content: ""; width: 6px; height: 11px; bor
 .lkhint { display: flex; align-items: center; gap: 6px; margin: 8px 6px 4px; padding: 9px 12px; background: var(--ac2); color: var(--ac); border-radius: 12px; font-size: 13px; font-weight: 500; }
 .lkhint .lki { margin: 0; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.grab { touch-action: none; position: relative; }
+.grab::after { content: ""; position: absolute; inset: -8px -40px -10px; }
+.sb { overscroll-behavior: contain; }

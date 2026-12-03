@@ -18,14 +18,17 @@
     if (o.extra) { ex.textContent = o.extra.label; ex.onclick = () => { close(); o.extra.fn(); }; }
     onSubmit = o.onSubmit;
     $('md').hidden = false;
+    GT.nav.push(hide);
     const i = $('mf').querySelector('input');
     (i || ok).focus();
   }
 
-  function close() {
+  function hide() {
     $('md').hidden = true;
     if (lastFocus && lastFocus.focus) try { lastFocus.focus(); } catch (e) {}
   }
+
+  function close() { if (!$('md').hidden) GT.nav.pop(hide); }
 
   $('mf').onsubmit = (e) => { e.preventDefault(); const v = Object.fromEntries(new FormData($('mf'))); const fn = onSubmit; close(); fn && fn(v); };
   $('mc').onclick = close;

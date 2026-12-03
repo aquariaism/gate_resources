@@ -24,7 +24,7 @@
       <div class="card-act">
         <button class="btn-icon" data-a="eo" data-s="${si}" aria-label="Edit ${esc(s.n)} (sections and items)" title="Edit subject">${ico('edit')}</button>
         <button class="btn-icon danger edit-only" data-a="ds" data-s="${si}" aria-label="Delete ${esc(s.n)}" title="Delete subject">${ico('trash')}</button>
-        <span class="chev">${ico('chev')}</span>
+        <button class="btn-icon chev" data-open="${s.id}" aria-label="Open ${esc(s.n)}" title="Open">${ico('chev')}</button>
       </div>
     </article>`;
   }
